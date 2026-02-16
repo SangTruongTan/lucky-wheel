@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/lucky-wheel/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucky Wheel</title>
+    <script type="module" crossorigin src="/lucky-wheel/assets/index-CLUytfTE.js"></script>
+    <link rel="stylesheet" crossorigin href="/lucky-wheel/assets/index-DXREqJpL.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="header">
+        <h1>Lucky Wheel</h1>
+        <p>Add options and test your luck!</p>
+      </div>
+
+      <div class="main-layout">
+        <div class="controls-panel">
+          <div class="input-group">
+            <input
+              type="text"
+              id="newOptionInput"
+              placeholder="Enter an option..."
+            />
+            <button id="addOptionBtn">Add</button>
+            <button
+              id="bulkAddBtn"
+              class="bulk-btn"
+              title="Paste multiple options"
+            >
+              📋
+            </button>
+          </div>
+          <ul id="optionsList" class="options-list">
+            <!-- Options will be injected here -->
+          </ul>
+        </div>
+
+        <div class="wheel-section">
+          <div class="wheel-container">
+            <canvas id="wheelCanvas" width="800" height="800"></canvas>
+            <div class="pointer"></div>
+          </div>
+          <button id="spinBtn" class="spin-btn">SPIN!</button>
+        </div>
+      </div>
+
+      <!-- Winner Overlay -->
+      <div id="resultOverlay" class="overlay hidden">
+        <div class="overlay-content result-content">
+          <h2>Winner!</h2>
+          <h1 id="winnerResult"></h1>
+          <button id="closeOverlayBtn">Close</button>
+        </div>
+      </div>
+
+      <!-- Bulk Add Overlay -->
+      <div id="bulkOverlay" class="overlay hidden">
+        <div class="overlay-content bulk-content">
+          <h2>Bulk Add / Edit</h2>
+          <p>Paste options below, one per line.</p>
+          <textarea
+            id="bulkTextarea"
+            placeholder="Pizza&#10;Burger&#10;Sushi..."
+          ></textarea>
+          <div class="modal-actions">
+            <button id="cancelBulkBtn" class="secondary-btn">Cancel</button>
+            <button id="saveBulkBtn" class="primary-btn">Save & Update</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
