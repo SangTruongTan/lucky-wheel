@@ -6,9 +6,17 @@ const spinBtn = document.getElementById("spinBtn");
 const newOptionInput = document.getElementById("newOptionInput");
 const addOptionBtn = document.getElementById("addOptionBtn");
 const optionsList = document.getElementById("optionsList");
+
+// Overlays
 const resultOverlay = document.getElementById("resultOverlay");
 const winnerResult = document.getElementById("winnerResult");
 const closeOverlayBtn = document.getElementById("closeOverlayBtn");
+
+const bulkOverlay = document.getElementById("bulkOverlay");
+const bulkAddBtn = document.getElementById("bulkAddBtn");
+const bulkTextarea = document.getElementById("bulkTextarea");
+const saveBulkBtn = document.getElementById("saveBulkBtn");
+const cancelBulkBtn = document.getElementById("cancelBulkBtn");
 
 // State
 let options = ["Pizza", "Burger", "Sushi", "Tacos", "Salad", "Pasta"];
@@ -35,7 +43,14 @@ function init() {
   newOptionInput.addEventListener("keypress", (e) => {
     if (e.key === "Enter") addOption();
   });
-  closeOverlayBtn.addEventListener("click", closeOverlay);
+
+  // Result Overlay
+  closeOverlayBtn.addEventListener("click", () => hideOverlay(resultOverlay));
+
+  // Bulk Add Overlay
+  bulkAddBtn.addEventListener("click", openBulkOverlay);
+  saveBulkBtn.addEventListener("click", saveBulkOptions);
+  cancelBulkBtn.addEventListener("click", () => hideOverlay(bulkOverlay));
 }
 
 function resizeCanvas() {
@@ -47,6 +62,7 @@ function resizeCanvas() {
   canvas.height = rect.height * dpr;
 
   ctx.scale(dpr, dpr);
+  drawWheel(); // Redraw after resize
 }
 
 function generateColors() {
@@ -151,24 +167,11 @@ function curbRotation() {
 
 function announceWinner() {
   const arcSize = (2 * Math.PI) / options.length;
-  // The pointer is at 270 degrees (Top) or -90 degrees in canvas logic?
-  // Our 0 is at 3 o'clock.
-  // The pointer is at the TOP. Top is -PI/2 or 270deg.
-  // We need to find which segment intersects -PI/2.
 
   // Normalize current rotation
   const normalizedRotation = currentRotation % (2 * Math.PI);
 
-  // The wheel rotates CLOCKWISE.
-  // Angle of segment i starts at: currentRotation + i * arcSize
-  // Segment i spans: [start, start + arcSize]
-  // We want to check what touches -PI/2 (or 3PI/2).
-
-  // Let's deduce the index.
-  // Pointer is static at the top (-PI/2).
-  // We effectively rotate the pointer backwards by currentRotation relative to 0.
-  // pointerAngle = -Math.PI / 2 - currentRotation;
-
+  // Calculate pointer angle relative to wheel 0
   let pointerAngle = (1.5 * Math.PI - normalizedRotation) % (2 * Math.PI);
   if (pointerAngle < 0) pointerAngle += 2 * Math.PI;
 
@@ -177,8 +180,7 @@ function announceWinner() {
 
   // Show result
   winnerResult.textContent = winner;
-  resultOverlay.classList.remove("hidden");
-  resultOverlay.classList.add("visible");
+  showOverlay(resultOverlay);
 
   // CONFETTI!
   fireConfetti();
@@ -210,10 +212,18 @@ function fireConfetti() {
   })();
 }
 
-function closeOverlay() {
-  resultOverlay.classList.remove("visible");
+function showOverlay(el) {
+  el.classList.remove("hidden");
+  // slight delay to allow display:flex to apply before opacity transition
+  requestAnimationFrame(() => {
+    el.classList.add("visible");
+  });
+}
+
+function hideOverlay(el) {
+  el.classList.remove("visible");
   setTimeout(() => {
-    resultOverlay.classList.add("hidden");
+    el.classList.add("hidden");
   }, 300); // Wait for transition
 }
 
@@ -229,6 +239,26 @@ function addOption() {
 function removeOption(index) {
   options.splice(index, 1);
   updateState();
+}
+
+// Bulk Operations
+function openBulkOverlay() {
+  bulkTextarea.value = options.join("\n");
+  showOverlay(bulkOverlay);
+}
+
+function saveBulkOptions() {
+  const raw = bulkTextarea.value;
+  const lines = raw
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0);
+
+  if (lines.length > 0) {
+    options = lines;
+    updateState();
+    hideOverlay(bulkOverlay);
+  }
 }
 
 function updateState() {

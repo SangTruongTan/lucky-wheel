@@ -23,6 +23,13 @@
               placeholder="Enter an option..."
             />
             <button id="addOptionBtn">Add</button>
+            <button
+              id="bulkAddBtn"
+              class="bulk-btn"
+              title="Paste multiple options"
+            >
+              📋
+            </button>
           </div>
           <ul id="optionsList" class="options-list">
             <!-- Options will be injected here -->
@@ -38,11 +45,28 @@
         </div>
       </div>
 
+      <!-- Winner Overlay -->
       <div id="resultOverlay" class="overlay hidden">
-        <div class="overlay-content">
+        <div class="overlay-content result-content">
           <h2>Winner!</h2>
           <h1 id="winnerResult"></h1>
           <button id="closeOverlayBtn">Close</button>
+        </div>
+      </div>
+
+      <!-- Bulk Add Overlay -->
+      <div id="bulkOverlay" class="overlay hidden">
+        <div class="overlay-content bulk-content">
+          <h2>Bulk Add / Edit</h2>
+          <p>Paste options below, one per line.</p>
+          <textarea
+            id="bulkTextarea"
+            placeholder="Pizza&#10;Burger&#10;Sushi..."
+          ></textarea>
+          <div class="modal-actions">
+            <button id="cancelBulkBtn" class="secondary-btn">Cancel</button>
+            <button id="saveBulkBtn" class="primary-btn">Save & Update</button>
+          </div>
         </div>
       </div>
     </div>
