@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucky Wheel</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="header">
+        <h1>Lucky Wheel</h1>
+        <p>Add options and test your luck!</p>
+      </div>
+
+      <div class="main-layout">
+        <div class="controls-panel">
+          <div class="input-group">
+            <input
+              type="text"
+              id="newOptionInput"
+              placeholder="Enter an option..."
+            />
+            <button id="addOptionBtn">Add</button>
+          </div>
+          <ul id="optionsList" class="options-list">
+            <!-- Options will be injected here -->
+          </ul>
+        </div>
+
+        <div class="wheel-section">
+          <div class="wheel-container">
+            <canvas id="wheelCanvas" width="800" height="800"></canvas>
+            <div class="pointer"></div>
+          </div>
+          <button id="spinBtn" class="spin-btn">SPIN!</button>
+        </div>
+      </div>
+
+      <div id="resultOverlay" class="overlay hidden">
+        <div class="overlay-content">
+          <h2>Winner!</h2>
+          <h1 id="winnerResult"></h1>
+          <button id="closeOverlayBtn">Close</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
